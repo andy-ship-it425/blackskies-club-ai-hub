@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader Variable", Georgia, "Times New Roman", serif;
+
+  --color-ink: #0f1b3d;
+  --color-ink-2: #1c2b5a;
+  --color-night: #0a1330;
+  --color-paper: #f3f5fa;
+  --color-line: #dce1ec;
+  --color-mute: #56617d;
+  --color-sky: #2456e6;
+  --color-sky-50: #eaf0ff;
+  --color-dawn: #f2b544;
+  --color-live: #0b7d62;
+  --color-live-50: #e3f5ef;
+  --color-sim: #8f5400;
+  --color-sim-50: #fff3d9;
+  --color-warn: #b3261e;
+  --color-warn-50: #fdecea;
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.15;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Form controls share one look across the app. */
+.field {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: #fff;
+  padding: 0.6rem 0.8rem;
+  color: var(--color-ink);
+}
+.field.with-icon {
+  padding-left: 2.5rem;
+}
+.field::placeholder {
+  color: #8b94ab;
+}
+.field:focus {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--color-ink);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-ink-2);
+}
+.btn-quiet {
+  border: 1px solid var(--color-line);
+  background: #fff;
+  color: var(--color-ink);
+}
+.btn-quiet:hover:not(:disabled) {
+  border-color: #b9c2d6;
+}
+
+/* Simulated output carries a hatched edge so it is never mistaken for live AI. */
+.sim-edge {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-sim-50) 0 6px,
+    #fff 6px 12px
+  );
+}
+
+@keyframes pulse-line {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.loading-dot {
+  animation: pulse-line 1.2s ease-in-out infinite;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.reveal {
+  animation: reveal 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-dot,
+  .reveal {
+    animation: none;
+  }
+}
